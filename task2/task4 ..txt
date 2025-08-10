@@ -1,0 +1,15 @@
+#انا جبته من gptوحولت افهمه
+from PIL import Image
+image = Image.open(r"C:\Users\target\OneDrive\Pictures")  
+image = image.convert("RGB")
+width, height = image.size
+pixels = image.load()
+
+for x in range(width // 2):  
+    for y in range(height):
+        pixels[x, y] = (0, 0, 0)  
+
+
+image.save("new.jpg")
+
+print("new.jpg")

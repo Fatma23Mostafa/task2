@@ -1,0 +1,31 @@
+data={}
+command=input("start: ")
+if command =="start":
+    name =input("Enter your name: ")
+    data["name"]=name
+    print(f"Nice to meet you {name}😊")
+    print("How can i help you?")
+    while True:
+        
+        operate=input("enter operate: ")
+        numbers=map(int,input("enter no:").split(" "))
+        data["numbers"]=list(numbers)
+        if operate=="+":
+            result=data["numbers"][0]+data["numbers"][1]
+            print(f"result:{result}")
+        elif operate=="-":
+            result=data["numbers"][0]-data["numbers"][1]
+            print(f"result:{result}")
+        elif operate=="/":
+            result=data["numbers"][0]/data["numbers"][1]
+            print(f"result:{result}")
+        else :
+            print("i don't understand😔")
+            break
+
+
+
+
+        
+        
+

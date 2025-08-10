@@ -1,0 +1,30 @@
+import string
+N = int(input("enter rows: "))
+M = int(input("enter columns: "))
+Matrix = []
+list_symbols = ['!', '@', '#', '$', '%', '&', ' ']
+list_alphanumeic=list( string.ascii_letters )+list(string.digits)
+for i in range(N):
+    row = []
+    for j in range(M):
+        value_of_column=input("enter value: ")
+        row.append(value_of_column)
+    Matrix.append(row)
+new_matrix = []
+for i in range(N):
+    for j in range(M):
+        value = Matrix[i][j]
+        new_matrix.append(value)
+z=len(new_matrix)        
+for i in range(z):
+    if 0<i<z-1 and new_matrix[i] in list_symbols and new_matrix[i-1] :
+        for j in range (i+1,z):
+            if new_matrix[j] in list_alphanumeic:
+                if new_matrix[i-1]!=" ":
+                      new_matrix[i]=" "
+                else:
+                    new_matrix[i]=""      
+                break
+            elif new_matrix[j] in list_symbols:
+                continue
+print("".join(new_matrix))

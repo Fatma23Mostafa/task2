@@ -1,0 +1,29 @@
+#import random 
+
+#def generate_a_secure_password(length):
+#    list_digits=list("1234567890")
+#    list_letters=list("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRTSTUVWXYZ")
+#    list_punctuations=['*','-',',','#']
+#    all_chars=list_digits+list_punctuations+list_letters
+#    password=random.choices(all_chars,k=length)
+#    random.shuffle(password)
+#    return"".join(password)
+
+#n=int(input("enter the lenght of the password: "))
+#print(generate_a_secure_password(n))
+
+import random 
+import string#chatgpt
+
+
+def generate_a_secure_password(length):
+    if length<4:
+        return "error"
+    else:
+        password=[random.choice(string.digits),random.choice(string.punctuation),random.choice(string.ascii_lowercase),random.choice(string.ascii_uppercase)]
+        all_chars =string.digits+string.punctuation+string.ascii_letters
+        password+=random.choices(all_chars,k=length-4)
+        random.shuffle(password)
+        return"".join(password)
+n=int(input("enter the lenght of the password: "))
+print(generate_a_secure_password(n))
